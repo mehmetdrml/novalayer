@@ -1,0 +1,251 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { ShoppingCart, Cube, Rocket, Shield, Cpu, Star, ChevronRight } from "lucide-react";
+
+// Minimal, eğlenceli, modern – mavi tonlarında futuristik görünüm
+// Bu tek dosya, e-ticaret ana sayfası mockup'ıdır. Görseller ürün yer tutucudur.
+// Tailwind aktif varsayılmıştır. shadcn/ui bileşenleri ve lucide-react ikonları kullanılmaktadır.
+
+const products = [
+  { id: 1, title: "Modüler Kablo Tutucu", price: "₺179", img: "https://picsum.photos/seed/holder1/800/600" },
+  { id: 2, title: "Ayarlanabilir Telefon Standı", price: "₺229", img: "https://picsum.photos/seed/holder2/800/600" },
+  { id: 3, title: "Ergonomik Mouse Palm Rest", price: "₺199", img: "https://picsum.photos/seed/holder3/800/600" },
+  { id: 4, title: "Manyetik Askı Seti", price: "₺249", img: "https://picsum.photos/seed/holder4/800/600" },
+  { id: 5, title: "Cable Management Köprüsü", price: "₺149", img: "https://picsum.photos/seed/holder5/800/600" },
+  { id: 6, title: "Masa Üstü Organizer", price: "₺299", img: "https://picsum.photos/seed/holder6/800/600" },
+];
+
+const features = [
+  { icon: Cpu, title: "Yüksek Hassasiyet", desc: "Endüstriyel seviye 3D baskı kalitesi." },
+  { icon: Shield, title: "Dayanıklı Malzeme", desc: "Uzun ömürlü ve sağlam polimerler." },
+  { icon: Rocket, title: "Hızlı Teslimat", desc: "48 saat içinde kargoya hazırlık." },
+  { icon: Cube, title: "Özelleştirilebilir", desc: "Boyut ve renk seçeneğiyle kişiselleştirme." },
+];
+
+const glow = "before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_at_center,rgba(0,174,255,0.25),rgba(2,6,23,0))]";
+
+export default function EcommerceLanding() {
+  return (
+    <div className="min-h-screen bg-[#0a0f1c] text-white relative overflow-hidden">
+      {/* Neon kıvrımlar */}
+      <div className="pointer-events-none absolute -top-20 -left-20 h-[40rem] w-[40rem] rounded-full bg-blue-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-24 h-[32rem] w-[32rem] rounded-full bg-cyan-400/10 blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden>
+        <svg className="w-full h-full" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#0ea5e9"/>
+              <stop offset="100%" stopColor="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <path d="M-100 600 C 200 500, 400 900, 900 650" stroke="url(#g)" strokeWidth="2" opacity=".35"/>
+          <path d="M-50 500 C 250 400, 500 850, 1000 600" stroke="url(#g)" strokeWidth="2" opacity=".25"/>
+          <path d="M-150 700 C 150 600, 350 1000, 950 750" stroke="url(#g)" strokeWidth="2" opacity=".18"/>
+        </svg>
+      </div>
+
+      {/* Header */}
+      <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-[#0a0f1c]/40 border-b border-white/5">
+        <div className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 shadow-[0_0_24px_rgba(34,211,238,.55)]" />
+            <span className="font-semibold tracking-wide">Novalayer 3D</span>
+          </div>
+          <nav className="hidden md:flex gap-6 text-sm text-white/80">
+            <a className="hover:text-white" href="#urunler">Ürünler</a>
+            <a className="hover:text-white" href="#ozellikler">Özellikler</a>
+            <a className="hover:text-white" href="#yorumlar">Yorumlar</a>
+            <a className="hover:text-white" href="#sss">SSS</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <Button className="bg-transparent border border-white/20 hover:bg-white/10">Giriş</Button>
+            <Button className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90">Kayıt Ol</Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className={`relative ${glow}`}>
+        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
+                <Star className="h-3.5 w-3.5" />
+                
+                <span>Yeni nesil 3D baskı aksesuarları</span>
+              </div>
+              <h1 className="mt-5 text-4xl md:text-6xl font-semibold leading-tight">
+                Minimalist & futuristik 
+                <span className="block bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">e-ticaret deneyimi</span>
+              </h1>
+              <p className="mt-5 text-white/70 max-w-xl">
+                3D yazıcıyla üretilmiş işlevsel ve şık parçalar. Teknoloji meraklıları ve genç profesyoneller için tasarlandı.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button className="gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-90">
+                  <ShoppingCart className="h-4 w-4" /> Hemen Keşfet
+                </Button>
+                <Button variant="secondary" className="bg-white/10 hover:bg-white/20 border border-white/15">
+                  Kataloğu Gör
+                </Button>
+              </div>
+              <div className="mt-8 grid grid-cols-3 gap-4 text-sm text-white/60">
+                <div>
+                  <p className="text-2xl font-semibold text-white">15K+</p>
+                  <p>Mutlu Kullanıcı</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-semibold text-white">48 Saat</p>
+                  <p>Kargoya Hazır</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-semibold text-white">%4.9</p>
+                  <p>Memnuniyet</p>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-blue-900/40 to-cyan-900/30 shadow-[0_0_80px_rgba(34,211,238,.25)]">
+                {/* Grid/mesh efekti */}
+                <div className="absolute inset-0 opacity-30" aria-hidden>
+                  <svg className="w-full h-full" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="mesh" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#0891b2" />
+                        <stop offset="100%" stopColor="#2563eb" />
+                      </linearGradient>
+                    </defs>
+                    {Array.from({ length: 12 }).map((_, i) => (
+                      <path key={i} d={`M0 ${i*25} Q 150 ${i*25+12}, 400 ${i*25}`} stroke="url(#mesh)" strokeWidth="0.6" fill="none" />
+                    ))}
+                  </svg>
+                </div>
+                <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end gap-3 bg-gradient-to-t from-black/40 via-transparent">
+                  <p className="text-white/80 text-sm">Öne Çıkan Tasarım</p>
+                  <h3 className="text-xl md:text-2xl font-semibold">Masa Üstü Organizer – V2</h3>
+                  <div className="flex items-center gap-2 text-white/70 text-sm">
+                    <Cpu className="h-4 w-4" />
+                    <span>Hassas baskı • Modüler parçalar • Mat yüzey</span>
+                  </div>
+                  <div className="mt-2">
+                    <Button className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-90">Detaya Git</Button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ürünler */}
+      <section id="urunler" className="mx-auto max-w-7xl px-6 py-12 md:py-16">
+        <div className="flex items-end justify-between mb-6">
+          <h2 className="text-2xl md:text-3xl font-semibold">Yeni Ürünler</h2>
+          <Button variant="secondary" className="bg-white/10 hover:bg-white/20 border border-white/15 gap-1">
+            Tümünü Gör <ChevronRight className="h-4 w-4" />
+          </Button>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {products.map((p) => (
+            <Card key={p.id} className="overflow-hidden bg-white/5 border-white/10 hover:bg-white/10 transition-colors">
+              <CardContent className="p-0">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img src={p.img} alt={p.title} className="w-full h-full object-cover" />
+                </div>
+                <div className="p-4 flex items-start justify-between">
+                  <div>
+                    <h3 className="font-medium">{p.title}</h3>
+                    <p className="text-white/70 text-sm mt-1">Stokta • Hızlı kargo</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-semibold">{p.price}</p>
+                    <Button size="sm" className="mt-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-90">
+                      Sepete Ekle
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Özellikler */}
+      <section id="ozellikler" className="mx-auto max-w-7xl px-6 py-16 border-t border-white/5">
+        <div className="grid md:grid-cols-4 gap-6">
+          {features.map((f, i) => (
+            <div key={i} className="rounded-2xl border border-white/10 bg-white/5 p-5 hover:bg-white/10 transition-colors">
+              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 grid place-items-center shadow-[0_0_24px_rgba(34,211,238,.35)] mb-3">
+                <f.icon className="h-5 w-5" />
+              </div>
+              <h3 className="font-medium">{f.title}</h3>
+              <p className="text-white/70 text-sm mt-1">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Yorumlar */}
+      <section id="yorumlar" className="mx-auto max-w-7xl px-6 py-16 border-t border-white/5">
+        <h2 className="text-2xl md:text-3xl font-semibold mb-8">Kullanıcı Yorumları</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[1,2,3].map((i) => (
+            <div key={i} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <div className="flex items-center gap-2 text-cyan-300">
+                {Array.from({ length: 5 }).map((_, s) => (<Star key={s} className="h-4 w-4 fill-current"/>))}
+              </div>
+              <p className="text-white/80 mt-3 text-sm">“Ürün kalitesi harika, masam çok daha düzenli. Kargo da hızlıydı!”</p>
+              <p className="text-white/50 mt-4 text-xs">— Selin K.</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-blue-700/50 to-cyan-600/40 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 className="text-2xl md:text-3xl font-semibold">Kendi parçanı tasarla, biz üretelim!</h3>
+            <p className="text-white/80 mt-2 max-w-xl">STL dosyanı yükle, malzeme ve renk seç, 48 saat içinde kargoya hazırlayalım.</p>
+          </div>
+          <Button size="lg" className="bg-white text-[#0a0f1c] hover:bg-white/90">
+            Tasarım Yükle
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-10 text-sm text-white/60">
+        <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-3 gap-6">
+          <div>
+            <p className="font-medium text-white">Novalayer 3D</p>
+            <p className="mt-2">Minimalist, eğlenceli, modern 3D baskı ürünleri.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-6">
+            <div>
+              <p className="text-white mb-2">Menü</p>
+              <ul className="space-y-2">
+                <li><a className="hover:text-white" href="#urunler">Ürünler</a></li>
+                <li><a className="hover:text-white" href="#ozellikler">Özellikler</a></li>
+                <li><a className="hover:text-white" href="#yorumlar">Yorumlar</a></li>
+                <li><a className="hover:text-white" href="#sss">SSS</a></li>
+              </ul>
+            </div>
+            <div>
+              <p className="text-white mb-2">Destek</p>
+              <ul className="space-y-2">
+                <li><a className="hover:text-white" href="#">Kargo & İade</a></li>
+                <li><a className="hover:text-white" href="#">Gizlilik</a></li>
+                <li><a className="hover:text-white" href="#">İletişim</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="md:text-right">© {new Date().getFullYear()} Novalayer. Tüm hakları saklıdır.</div>
+        </div>
+      </footer>
+    </div>
+  );
+}
